@@ -1,0 +1,31 @@
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes ringSpin {
+  to { transform: rotate(360deg); }
+}
+
+.enter-up { animation: fadeUp 0.6s var(--ease-out) both; }
+.enter-fade { animation: fadeIn 0.5s var(--ease-out) both; }
+.enter-scale { animation: scaleIn 0.5s var(--ease-out) both; }
+
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.3s; }
+
+/* GSAP handles screen-to-screen choreography from JS; these classes are
+   fallbacks / initial states so content never flashes unstyled. */
+.screen { opacity: 1; }
+.screen.hidden { display: none !important; }

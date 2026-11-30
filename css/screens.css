@@ -1,0 +1,90 @@
+/* ================= BOOT ================= */
+#screen-boot {
+  flex-direction: column;
+  gap: var(--space-7);
+}
+.boot-mark {
+  display: flex; align-items: center; gap: var(--space-3);
+}
+.boot-mark-icon {
+  width: 44px; height: 44px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(160deg, var(--accent-soft), var(--accent));
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-glow);
+}
+.boot-mark-icon svg { width: 22px; height: 22px; stroke: white; }
+.boot-title { font-size: 20px; }
+.boot-title span { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; color: var(--text-tertiary); font-weight: 500; margin-top: 2px; }
+
+.boot-progress { width: min(420px, 80vw); display: flex; flex-direction: column; gap: var(--space-3); align-items: center; }
+.boot-status { font-family: var(--font-mono); font-size: 13px; color: var(--text-secondary); min-height: 18px; }
+.boot-percent { font-family: var(--font-mono); font-size: 12px; color: var(--text-tertiary); align-self: flex-end; }
+
+/* ================= INTRO ================= */
+#screen-intro .card { max-width: 620px; }
+.intro-eyebrow { margin-bottom: var(--space-4); }
+.intro-title { font-size: 34px; margin-bottom: var(--space-5); }
+.intro-body p { font-size: 16px; margin-bottom: var(--space-4); }
+.intro-body p:last-child { margin-bottom: 0; }
+.intro-actions { margin-top: var(--space-6); display: flex; justify-content: flex-end; }
+
+/* ================= TEAM ENTRY ================= */
+#screen-team .card { max-width: 460px; width: 100%; }
+.team-title { font-size: 26px; margin-bottom: var(--space-2); }
+.team-sub { margin-bottom: var(--space-6); font-size: 14.5px; }
+.team-actions { margin-top: var(--space-6); }
+
+/* ================= BRIEFING ================= */
+#screen-briefing .card { max-width: 680px; }
+.briefing-mission-badge { margin-bottom: var(--space-4); }
+.briefing-title { font-size: 30px; margin-bottom: var(--space-4); }
+.briefing-desc { font-size: 15.5px; margin-bottom: var(--space-6); }
+.briefing-topics { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--space-6); }
+.briefing-actions { display: flex; justify-content: flex-end; }
+
+/* ================= MISSION (question screen) ================= */
+#screen-mission { align-items: flex-start; padding-top: 120px; padding-bottom: var(--space-8); }
+.mission-shell { width: 100%; max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-5); }
+.mission-meta { display: flex; align-items: center; justify-content: space-between; }
+.qcard { padding: var(--space-7); }
+.qcard-type { margin-bottom: var(--space-4); }
+.qcard-prompt { font-size: 21px; font-weight: 600; font-family: var(--font-display); margin-bottom: var(--space-5); letter-spacing: -0.01em; }
+.qcard-context { margin-bottom: var(--space-5); }
+.qcard-options { display: flex; flex-direction: column; gap: var(--space-3); }
+.qcard-footer { display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-6); }
+.qcard-feedback { font-family: var(--font-mono); font-size: 13.5px; min-height: 20px; }
+.qcard-feedback.good { color: var(--success); }
+.qcard-feedback.bad { color: var(--alert); }
+
+/* ================= MISSION SUMMARY ================= */
+#screen-summary .card { max-width: 560px; width: 100%; }
+.summary-icon { width: 56px; height: 56px; border-radius: 50%; background: var(--success-dim); border: 1px solid rgba(52,211,153,0.35); display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-5); }
+.summary-icon svg { width: 26px; height: 26px; stroke: var(--success); }
+.summary-title { font-size: 26px; margin-bottom: var(--space-2); }
+.summary-sub { margin-bottom: var(--space-6); font-size: 14.5px; }
+.summary-actions { margin-top: var(--space-6); display: flex; justify-content: flex-end; }
+
+/* ================= RESULTS ================= */
+#screen-results { padding-top: var(--space-8); padding-bottom: var(--space-8); }
+#screen-results .card { max-width: 720px; width: 100%; }
+.results-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); margin-bottom: var(--space-7); flex-wrap: wrap; }
+.results-team { font-size: 28px; }
+.results-team span { display: block; font-family: var(--font-mono); font-size: 12px; color: var(--text-tertiary); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+.results-breakdown { margin-top: var(--space-7); display: flex; flex-direction: column; gap: var(--space-3); }
+.result-row { display: flex; align-items: center; gap: var(--space-4); padding: 14px 0; border-bottom: 1px solid var(--border-subtle); }
+.result-row:last-child { border-bottom: none; }
+.result-row-name { flex: 1; font-size: 14.5px; font-weight: 500; }
+.result-row-track { width: 140px; }
+.result-row-pct { width: 44px; text-align: right; font-family: var(--font-mono); font-size: 13px; color: var(--text-secondary); }
+.results-actions { margin-top: var(--space-7); display: flex; justify-content: center; }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .match-grid { grid-template-columns: 1fr; }
+  .qcard { padding: var(--space-5); }
+  .hud { padding: var(--space-3) var(--space-4); }
+  .hud-mission { display: none; }
+  .rating-ring { width: 140px; height: 140px; }
+  #screen-mission { padding-top: 100px; }
+}
